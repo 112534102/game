@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>無聊小遊戲</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #ffffff;
+            transition: background-color 0.5s;
+        }
+
+        #gameContainer {
+            margin-top: 100px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+        }
+
+        #startBtn {
+            background-color: #ff6666;
+            color: white;
+        }
+
+        #clickBtn {
+            background-color: #999999;
+            color: black;
+            display: none;
+        }
+
+        #message {
+            margin-top: 40px;
+            font-size: 26px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="gameContainer">
+        <button id="startBtn">開始遊戲</button>
+        <button id="clickBtn">繼續點擊...</button>
+        <div id="boringTime"></div>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        let boringTime = 0;
+        let gameStarted = false;
+
+        const startBtn = document.getElementById("startBtn");
+        const clickBtn = document.getElementById("clickBtn");
+        const boringText = document.getElementById("boringTime");
+        const message = document.getElementById("message");
+
+        // 點擊「開始遊戲」
+        startBtn.addEventListener("click", () => {
+            gameStarted = true;
+            startBtn.style.display = "none";
+            clickBtn.style.display = "inline-block";
+            message.textContent = "";
+            boringText.textContent = "無聊值：0";
+        });
+
+        // 點擊「繼續點擊」
+        clickBtn.addEventListener("click", () => {
+            if (!gameStarted) return;
+
+            boringTime++;
+            boringText.textContent = "無聊值：" + boringTime;
+
+            // 背景越來越灰
+            let gray = Math.min(255 - boringTime * 15, 255);
+            document.body.style.backgroundColor = `rgb(${gray}, ${gray}, ${gray})`;
+
+            // 每 5 次點擊出現無聊變化
+            if (boringTime % 5 === 0) {
+                message.textContent = "……好無聊……";
+            } else {
+                message.textContent = "";
+            }
+
+            // 遊戲結束
+            if (boringTime >= 10) {
+                gameStarted = false;
+                clickBtn.style.display = "none";
+                message.textContent = "遊戲結束，你成功變得無聊了！";
+            }
+        });
+    </script>
+</body>
+</html>
